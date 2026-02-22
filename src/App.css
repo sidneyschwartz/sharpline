@@ -1,0 +1,959 @@
+/* ================================================================
+   SharpLine — Premium Dark-Mode Edge Finder UI
+   Deep navy → purple gradients, electric green accents,
+   glassmorphism cards, animated badges, smooth micro-animations.
+   Designed to feel like a high-end trading terminal.
+   ================================================================ */
+
+/* --- Reset & Global --- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Backgrounds */
+  --bg-deep: #06080f;
+  --bg-primary: #0a0e1a;
+  --bg-card: rgba(12, 16, 32, 0.85);
+  --bg-card-hover: rgba(16, 21, 42, 0.95);
+  --bg-detail: rgba(255, 255, 255, 0.03);
+
+  /* Accent palette */
+  --green: #00ff87;
+  --green-dim: rgba(0, 255, 135, 0.15);
+  --blue: #60efff;
+  --purple: #7c3aed;
+  --purple-dim: rgba(124, 58, 237, 0.15);
+  --amber: #fbbf24;
+  --amber-dim: rgba(251, 191, 36, 0.15);
+  --red: #f87171;
+
+  /* Typography */
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #475569;
+  --text-dim: #334155;
+
+  /* Borders */
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-glow: rgba(0, 255, 135, 0.25);
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  /* Fonts */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Easings */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* --- App Shell --- */
+.app {
+  position: relative;
+  min-height: 100vh;
+}
+
+/* Multi-layered gradient background with subtle colored orbs */
+.app-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 40%, rgba(124, 58, 237, 0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 50% at 80% 20%, rgba(0, 255, 135, 0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 70% 40% at 50% 90%, rgba(96, 239, 255, 0.06) 0%, transparent 70%),
+    linear-gradient(180deg, #06080f 0%, #0a0e1a 40%, #0d1117 100%);
+}
+
+.app-content {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+/* --- Login Screen ---
+   Full-viewport centered card with the same dark aesthetic.
+   The password field and button use the signature green accent.
+*/
+.login-screen {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.login-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 380px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 40px 32px;
+  backdrop-filter: blur(24px);
+  text-align: center;
+  animation: fadeInUp 0.5s var(--ease-out) both;
+}
+
+.login-logo {
+  font-size: 2.25rem;
+  margin-bottom: 8px;
+}
+
+.login-subtitle {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-bottom: 28px;
+}
+
+/* Password field wrapper with inline lock icon */
+.login-field {
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.login-field-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.login-input {
+  width: 100%;
+  padding: 12px 16px 12px 44px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.login-input::placeholder {
+  color: var(--text-dim);
+}
+
+.login-input:focus {
+  border-color: rgba(0, 255, 135, 0.4);
+  box-shadow: 0 0 20px rgba(0, 255, 135, 0.1);
+}
+
+/* Shake animation on wrong password */
+.login-field.shake {
+  animation: shakeField 0.4s ease-in-out;
+}
+
+/* Error text */
+.login-error {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--red);
+  margin-bottom: 8px;
+  animation: fadeInUp 0.25s var(--ease-out);
+}
+
+/* Submit button — gradient green, matching the app accent */
+.login-btn {
+  width: 100%;
+  padding: 12px 24px;
+  margin-top: 8px;
+  border-radius: var(--radius-md);
+  border: none;
+  background: linear-gradient(135deg, rgba(0, 255, 135, 0.15), rgba(96, 239, 255, 0.1));
+  border: 1px solid rgba(0, 255, 135, 0.3);
+  color: var(--green);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s var(--ease-out);
+}
+
+.login-btn:hover {
+  background: linear-gradient(135deg, rgba(0, 255, 135, 0.25), rgba(96, 239, 255, 0.15));
+  box-shadow: 0 0 32px rgba(0, 255, 135, 0.15);
+  transform: translateY(-1px);
+}
+
+.login-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.login-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* --- Lock / Logout Button ---
+   Fixed top-right, subtle glass icon button.
+*/
+.lock-btn {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.25s var(--ease-out);
+}
+
+.lock-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.lock-btn:hover {
+  color: var(--text-secondary);
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* --- Header --- */
+.header {
+  text-align: center;
+  margin-bottom: 32px;
+  animation: fadeInDown 0.6s var(--ease-out) both;
+}
+
+.logo-group {
+  position: relative;
+  display: inline-block;
+}
+
+.logo {
+  font-size: 2.5rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.logo-sharp {
+  color: var(--text-primary);
+}
+
+/* The "LINE" portion uses the signature gradient */
+.logo-line {
+  background: linear-gradient(135deg, var(--green), var(--blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Animated gradient underline beneath the logo */
+.logo-accent {
+  height: 3px;
+  margin-top: 8px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--green), var(--blue), transparent);
+  animation: accentGlow 3s ease-in-out infinite;
+}
+
+.tagline {
+  margin-top: 12px;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+/* --- Controls Bar --- */
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  gap: 12px;
+  animation: fadeInUp 0.5s var(--ease-out) 0.1s both;
+}
+
+/* Glass-style refresh button with green glow on hover */
+.refresh-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(0, 255, 135, 0.25);
+  background: linear-gradient(135deg, rgba(0, 255, 135, 0.08), rgba(96, 239, 255, 0.05));
+  color: var(--green);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s var(--ease-out);
+  backdrop-filter: blur(12px);
+}
+
+.refresh-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, rgba(0, 255, 135, 0.15), rgba(96, 239, 255, 0.1));
+  border-color: rgba(0, 255, 135, 0.4);
+  box-shadow: 0 0 24px rgba(0, 255, 135, 0.15);
+  transform: translateY(-1px);
+}
+
+.refresh-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.refresh-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.refresh-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  transition: transform 0.3s var(--ease-out);
+}
+
+/* Spin the refresh icon while loading */
+.refresh-btn.loading .refresh-icon {
+  animation: spin 1s linear infinite;
+}
+
+.timestamp {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* --- Section Header --- */
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  animation: fadeInUp 0.5s var(--ease-out) 0.2s both;
+}
+
+.section-header h2 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* Green pill showing bet count */
+.badge-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--green-dim);
+  color: var(--green);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* --- Bet Cards Grid --- */
+.bets-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* --- Bet Card ---
+   Glassmorphism card with:
+   - Blurred backdrop
+   - Subtle border that lights up on hover (gradient border trick)
+   - Radial glow effect behind the card on hover
+   - Lift + shadow transition on hover
+*/
+.bet-card {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  backdrop-filter: blur(24px);
+  transition: all 0.35s var(--ease-out);
+  animation: fadeInUp 0.5s var(--ease-out) both;
+  overflow: hidden;
+}
+
+/* Gradient border — revealed on hover via opacity */
+.bet-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-lg);
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 255, 135, 0.3),
+    rgba(124, 58, 237, 0.2),
+    rgba(96, 239, 255, 0.3)
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-out);
+  pointer-events: none;
+}
+
+/* Radial green glow behind card */
+.card-glow {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(0, 255, 135, 0.04) 0%,
+    transparent 50%
+  );
+  opacity: 0;
+  transition: opacity 0.35s;
+  pointer-events: none;
+}
+
+/* Hover: lift, glow border, shadow */
+.bet-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    0 0 48px rgba(0, 255, 135, 0.06);
+}
+
+.bet-card:hover::before {
+  opacity: 1;
+}
+
+.bet-card:hover .card-glow {
+  opacity: 1;
+}
+
+/* Card Header: tags + confidence badge */
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.card-tags {
+  display: flex;
+  gap: 8px;
+}
+
+/* Sport label pill — color set via inline style */
+.sport-tag {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid;
+}
+
+/* FanDuel badge — branded blue gradient pill */
+.fd-badge {
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: linear-gradient(135deg, #1493ff, #0a6bc4);
+  padding: 3px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(20, 147, 255, 0.4);
+  box-shadow: 0 0 12px rgba(20, 147, 255, 0.2);
+}
+
+.type-tag {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+}
+
+/* --- Confidence Badges ---
+   High = green glow + pulsing dot
+   Med  = amber glow + slower pulse
+   Low  = muted, no animation
+*/
+.confidence-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.badge-high {
+  color: var(--green);
+  background: var(--green-dim);
+  border: 1px solid rgba(0, 255, 135, 0.2);
+  box-shadow: 0 0 16px rgba(0, 255, 135, 0.2);
+}
+
+.badge-high .badge-dot {
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green);
+  animation: pulseDot 2s ease-in-out infinite;
+}
+
+.badge-med {
+  color: var(--amber);
+  background: var(--amber-dim);
+  border: 1px solid rgba(251, 191, 36, 0.2);
+  box-shadow: 0 0 16px rgba(251, 191, 36, 0.15);
+}
+
+.badge-med .badge-dot {
+  background: var(--amber);
+  box-shadow: 0 0 8px var(--amber);
+  animation: pulseDot 2.5s ease-in-out infinite;
+}
+
+.badge-low {
+  color: var(--text-secondary);
+  background: rgba(148, 163, 184, 0.08);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.badge-low .badge-dot {
+  background: var(--text-secondary);
+}
+
+/* Card Matchup */
+.card-matchup {
+  margin-bottom: 16px;
+}
+
+.card-matchup h3 {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.card-time {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-top: 2px;
+  display: block;
+}
+
+/* --- Hero EV Score ---
+   Centered gradient number — the star of every card.
+   Pops in with a spring animation on load.
+*/
+.card-ev {
+  text-align: center;
+  padding: 16px 0;
+  margin: 0 -20px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 255, 135, 0.04),
+    rgba(0, 255, 135, 0.06),
+    rgba(0, 255, 135, 0.04),
+    transparent
+  );
+  border-top: 1px solid rgba(0, 255, 135, 0.06);
+  border-bottom: 1px solid rgba(0, 255, 135, 0.06);
+}
+
+.ev-value {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  background: linear-gradient(135deg, var(--green), var(--blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: evPop 0.6s var(--ease-spring) both;
+}
+
+.ev-label {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 4px;
+}
+
+/* --- Card Detail Rows --- */
+.card-details {
+  margin-top: 16px;
+  display: grid;
+  gap: 8px;
+}
+
+.detail-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-detail);
+}
+
+.detail-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.detail-value {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.detail-value.mono {
+  font-family: var(--font-mono);
+}
+
+.detail-value.pick-value {
+  color: var(--green);
+}
+
+/* --- Skeleton Loading Cards ---
+   Shimmer animation mimics the card layout during data fetch.
+*/
+.skeleton-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  animation: fadeInUp 0.4s var(--ease-out) both;
+}
+
+.skeleton-header,
+.skeleton-body,
+.skeleton-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.skeleton-header {
+  flex-direction: row;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.skeleton-body {
+  margin-bottom: 16px;
+}
+
+.skeleton-ev {
+  display: flex;
+  justify-content: center;
+  padding: 20px 0;
+  margin-bottom: 16px;
+}
+
+.skeleton-line {
+  height: 12px;
+  border-radius: 6px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.03) 25%,
+    rgba(255, 255, 255, 0.07) 50%,
+    rgba(255, 255, 255, 0.03) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+.skeleton-circle {
+  width: 64px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.03) 25%,
+    rgba(255, 255, 255, 0.07) 50%,
+    rgba(255, 255, 255, 0.03) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+/* Width utilities for skeleton lines */
+.w-16  { width: 16%; }
+.w-20  { width: 20%; }
+.w-40  { width: 40%; }
+.w-60  { width: 60%; }
+.w-70  { width: 70%; }
+.w-80  { width: 80%; }
+.w-full { width: 100%; }
+
+/* --- Error Banner --- */
+.error-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  border-radius: var(--radius-md);
+  background: rgba(248, 113, 113, 0.08);
+  border: 1px solid rgba(248, 113, 113, 0.2);
+  color: var(--red);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  animation: fadeInUp 0.4s var(--ease-out);
+}
+
+.error-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(248, 113, 113, 0.15);
+  font-size: 0.75rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+/* --- Empty State --- */
+.empty-state {
+  text-align: center;
+  padding: 48px 24px;
+  animation: fadeInUp 0.5s var(--ease-out);
+}
+
+.empty-icon {
+  font-size: 3rem;
+  color: var(--text-dim);
+  margin-bottom: 16px;
+  opacity: 0.6;
+}
+
+.empty-state h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.empty-state p {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  max-width: 320px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+/* --- Footer --- */
+.footer {
+  margin-top: 48px;
+  text-align: center;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.footer p {
+  font-size: 0.6875rem;
+  color: var(--text-dim);
+  line-height: 1.8;
+}
+
+/* ================================================================
+   Animations
+   ================================================================ */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Spring-loaded pop for the EV number */
+@keyframes evPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  60% {
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Shimmer sweep for skeleton loading */
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Confidence badge dot pulse */
+@keyframes pulseDot {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 4px currentColor;
+  }
+  50% {
+    opacity: 0.6;
+    box-shadow: 0 0 12px currentColor;
+  }
+}
+
+/* Login field shake on wrong password */
+@keyframes shakeField {
+  0%, 100% { transform: translateX(0); }
+  20%      { transform: translateX(-8px); }
+  40%      { transform: translateX(8px); }
+  60%      { transform: translateX(-5px); }
+  80%      { transform: translateX(5px); }
+}
+
+/* Logo underline breathing glow */
+@keyframes accentGlow {
+  0%, 100% { opacity: 0.5; }
+  50%      { opacity: 1; }
+}
+
+/* ================================================================
+   Responsive
+   ================================================================ */
+
+@media (max-width: 480px) {
+  .app-content {
+    padding: 16px 12px 36px;
+  }
+
+  .logo {
+    font-size: 2rem;
+  }
+
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .refresh-btn {
+    justify-content: center;
+  }
+
+  .timestamp {
+    text-align: center;
+  }
+
+  .bet-card {
+    padding: 16px;
+  }
+
+  .card-ev {
+    margin: 0 -16px;
+  }
+
+  .ev-value {
+    font-size: 1.75rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .app-content {
+    padding: 40px 24px 64px;
+  }
+
+  .logo {
+    font-size: 3rem;
+  }
+}

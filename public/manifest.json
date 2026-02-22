@@ -1,0 +1,18 @@
+{
+  "name": "SharpLine — Edge Finder",
+  "short_name": "SharpLine",
+  "description": "Real-time sports betting edge detection across NFL, NBA & MLB",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#06080f",
+  "theme_color": "#0a0e1a",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
